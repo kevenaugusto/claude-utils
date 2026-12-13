@@ -10,34 +10,27 @@
 
 ---
 
-## Mapa: qual template usa quais seções da arquitetura
-
-| Template | Seções consumidas | Omitir quando |
-|---|---|---|
-| A — visão geral | 2, 6, 10, 11 | nunca |
-| B — backend | 2, 3, 4.1, 7, 10 | Seção 4.1 ausente |
-| C — frontend | 2, 4.2, 7, 10 | Seção 4.2 ausente |
-| D — testes | 2, 10 | Sem código a testar no incremento |
+As seções citadas pelo nome são as do documento de arquitetura. A resolução delas e a
+regra para dado ausente estão no agente (Blocos 2 e 7).
 
 ---
 
 ## A — `incremento-N-visao-geral.md`
 
 > Alinhado à arquitetura em `docs/architecture/<projeto>-architecture.md`.
-> Objetivo do incremento: <foco declarado na tabela de roadmap, Seção 10>.
+> Objetivo do incremento: <foco declarado na tabela de Roadmap de Incrementos>.
 
 ---
 
 ### 0. Decisões técnicas adotadas
 
-Extrair da Seção 2 (Stack Tecnológica) e da Seção 6 (Decisões e Trade-offs).
-Se qualquer convenção estiver ausente na arquitetura, marcá-la como
-`<não definida na arquitetura — assumir padrão de mercado>` em vez de inventar.
+Extrair de Stack Tecnológica e de Decisões Arquiteturais e Trade-offs.
+Convenção ausente na arquitetura segue a regra de dado ausente do agente.
 
 | Tema | Decisão | Por quê |
 |------|---------|---------|
-| <extrair de Seção 2> | <valor literal> | <justificativa literal da arquitetura> |
-| <extrair de Seção 6> | <valor literal> | <trade-off declarado> |
+| <extrair de Stack Tecnológica> | <valor literal> | <justificativa literal da arquitetura> |
+| <extrair de Decisões Arquiteturais e Trade-offs> | <valor literal> | <trade-off declarado> |
 
 ---
 
@@ -54,48 +47,51 @@ Se qualquer convenção estiver ausente na arquitetura, marcá-la como
 
 ### 2. Escopo do incremento
 
-Resultado do cruzamento Seções 10 + 4 + 3 + 7. **Esta é a seção mais
+Resultado do cruzamento de escopo. **Esta é a seção mais
 importante** — é a fronteira do que será feito.
 
-**Componentes necessários** (da Seção 4, cruzados com os entregáveis da Seção 10):
-- `<nome do componente>` — <responsabilidade, como consta na Seção 4>
+**Componentes necessários** (de Componentes e Responsabilidades, cruzados com os entregáveis de Roadmap de Incrementos):
+- `<nome do componente>` — <responsabilidade, como consta em Componentes e Responsabilidades>
 
-**Entidades envolvidas** (da Seção 3, apenas as tocadas pelos componentes acima):
-- `<Entidade>` — <campos-chave e relações declaradas na Seção 3>
+**Entidades envolvidas** (de Modelagem de Dados, apenas as tocadas pelos componentes acima):
+- `<Entidade>` — <campos-chave e relações declaradas em Modelagem de Dados>
 
-**Arquivos de destino** (da Seção 7):
+**Arquivos de destino** (de Estrutura do Projeto):
 ```
-<caminhos literais extraídos da árvore da Seção 7>
+<caminhos literais extraídos da árvore de Estrutura do Projeto>
 ```
 
-**Entregáveis declarados no roadmap** (Seção 10):
+**Entregáveis declarados no roadmap** (Roadmap de Incrementos):
 - <entregável, copiado literalmente>
 
-**Lacunas** — entregáveis sem componente correspondente na Seção 4:
-- <entregável órfão, se houver>
+**Fluxos do incremento** (de Fluxos de Integração):
+- `<nome do fluxo>` — <passos cobertos neste incremento>
+
+**Lacunas** — dados não definidos, seções ausentes e entregáveis sem componente:
+- <lacuna, ou "nenhuma">
 
 ---
 
 ### 3. Sequência global de execução
 
 1. **Dados** — <entidades e migrações deste incremento>
-2. **Backend** — <componentes da Seção 4.1>
-3. **Frontend** — <componentes da Seção 4.2>
+2. **Backend** — <componentes de Componentes (Backend)>
+3. **Frontend** — <componentes de Componentes (Frontend)>
 4. **Integração** — <como as pontas se conectam>
-5. **Validação** — <como verificar, conforme comandos da Seção 2>
+5. **Validação** — <como verificar, conforme comandos de Stack Tecnológica>
 
 > **Justificativa da ordem:** <por que dados antes da API, conforme as
-> dependências declaradas na Seção 10>.
+> dependências declaradas em Roadmap de Incrementos>.
 
 ---
 
 ### 4. O que fica explicitamente de fora
 
-Incrementos N+1 em diante, conforme a tabela da Seção 10:
+Incrementos N+1 em diante, conforme a tabela de Roadmap de Incrementos:
 - <foco do incremento seguinte>
 - <foco do incremento posterior>
 
-Itens marcados como TBD na Seção 12 (Decisões Pendentes):
+Itens TBD de Decisões Pendentes:
 - <item TBD que afeta este incremento>
 
 ---
@@ -103,10 +99,10 @@ Itens marcados como TBD na Seção 12 (Decisões Pendentes):
 ### 5. Definition of Done
 
 Critérios mensuráveis, derivados do escopo:
-- [ ] <entidade X criada com os campos declarados na Seção 3>
-- [ ] <componente Y responde conforme a Seção 4>
+- [ ] <entidade X criada com os campos declarados em Modelagem de Dados>
+- [ ] <componente Y responde conforme Componentes e Responsabilidades>
 - [ ] <validação Z passa>
-- [ ] <build/teste passa, comando conforme a Seção 2>
+- [ ] <build/teste passa, comando conforme Stack Tecnológica>
 
 ---
 
@@ -122,45 +118,45 @@ Critérios mensuráveis, derivados do escopo:
 
 > Parte do plano do Incremento N. Visão geral em `incremento-N-visao-geral.md`.
 >
-> **Omitir este arquivo** se a Seção 4.1 da arquitetura não existir.
+> **Omitir este arquivo** se a subseção Backend de Componentes não tiver conteúdo.
 
 ---
 
 ### 1. Stack e decisões
 
-Extrair literalmente da Seção 2. Não assumir versões nem ferramentas.
+Extrair literalmente de Stack Tecnológica. Não assumir versões nem ferramentas.
 
-- Runtime: <da Seção 2>
-- Gerenciador de dependências: <da Seção 2>
-- Camada HTTP: <da Seção 2>
-- Persistência / ORM: <da Seção 2>
-- Migrações: <da Seção 2>
-- Validação: <da Seção 2>
+- Runtime: <de Stack Tecnológica>
+- Gerenciador de dependências: <de Stack Tecnológica>
+- Camada HTTP: <de Stack Tecnológica>
+- Persistência / ORM: <de Stack Tecnológica>
+- Migrações: <de Stack Tecnológica>
+- Validação: <de Stack Tecnológica>
 
-Convenções não funcionais da Seção 6 que afetam o backend:
+Convenções não funcionais de Decisões Arquiteturais e Trade-offs que afetam o backend:
 - <convenção, copiada literalmente>
 
 ---
 
 ### 2. Estrutura de arquivos a criar
 
-Subtree da Seção 7, filtrado pelo escopo do incremento. **Copiar os paths
+Subtree de Estrutura do Projeto, filtrado pelo escopo do incremento. **Copiar os paths
 literais da arquitetura**, não inventar uma estrutura convencional.
 
 ```
-<tree extraído da Seção 7, com apenas os paths do escopo>
+<tree extraído de Estrutura do Projeto, com apenas os paths do escopo>
 ```
 
 ---
 
 ### 3. Passo a passo
 
-Cada passo deriva da stack da Seção 2 e de um componente da Seção 4.1.
+Cada passo deriva da stack de Stack Tecnológica e de um componente de Componentes (Backend).
 
 ### Passo 1 — <etapa derivada da stack>
 
 - Objetivo: <o que este passo entrega>
-- Comando(s): <comandos reais daquela stack, extraídos ou derivados da Seção 2>
+- Comando(s): <comandos reais daquela stack, extraídos ou derivados de Stack Tecnológica>
 - Arquivos: <paths literais>
 - Critério de aceite: <verificável>
 
@@ -178,20 +174,20 @@ Cada passo deriva da stack da Seção 2 e de um componente da Seção 4.1.
 
 ### 4. Componentes do incremento
 
-Da Seção 4.1, filtrada pelo cruzamento.
+De Componentes (Backend), apenas os do cruzamento.
 
 ### `<NomeDoComponente>`
 
-- Responsabilidade: <literal da Seção 4>
-- Interfaces expostas: <endpoints, signatures ou eventos — como a Seção 4 definir>
+- Responsabilidade: <literal de Componentes e Responsabilidades>
+- Interfaces expostas: <endpoints, signatures ou eventos — como Componentes e Responsabilidades definir>
 - Dependências: <outros componentes do incremento>
-- Arquivos: <paths literais da Seção 7>
+- Arquivos: <paths literais de Estrutura do Projeto>
 
 ---
 
 ### 5. Entidades e persistência
 
-Da Seção 3, filtrada pelo escopo.
+De Modelagem de Dados, apenas as do escopo.
 
 ### `<Entidade>`
 
@@ -201,23 +197,44 @@ Da Seção 3, filtrada pelo escopo.
 
 - Relações: <FKs, com cardinalidade>
 - Enums: <valores literais>
-- Migração: <nome do arquivo de migração conforme convenção da Seção 2>
+- Migração: <nome do arquivo de migração conforme convenção de Stack Tecnológica>
 
 ---
 
-### 6. Definition of Done (backend)
+### 6. Fluxos do incremento
 
-- [ ] <entidades persistidas conforme Seção 3>
-- [ ] <componentes da Seção 4.1 respondendo>
+Dos Fluxos de Integração, apenas os passos que envolvem o backend.
+
+### `<Nome do Fluxo>`
+
+- Passos cobertos: <passos do fluxo neste incremento>
+- Casos de borda: <literais do documento>
+- Critérios de aceite: <literais do documento>
+
+---
+
+### 7. Segurança e observabilidade
+
+| Requisito | Origem | Onde aplicar |
+|-----------|--------|--------------|
+| <requisito> | <Segurança e Conformidade, ou Observabilidade> | <componente ou passo> |
+
+---
+
+### 8. Definition of Done (backend)
+
+- [ ] <entidades persistidas conforme Modelagem de Dados>
+- [ ] <componentes de Componentes (Backend) respondendo>
+- [ ] <critérios de aceite dos fluxos atendidos>
 - [ ] <validação automatizada passa>
 
 ---
 
-### 7. Riscos do backend
+### 9. Riscos do backend
 
 | Risco | Mitigação |
 |-------|-----------|
-| <extrair da Seção 11 da arquitetura, filtrado> | <...> |
+| <extrair de Riscos e Mitigações da arquitetura, filtrado> | <...> |
 
 ---
 
@@ -225,29 +242,29 @@ Da Seção 3, filtrada pelo escopo.
 
 > Parte do plano do Incremento N. Visão geral em `incremento-N-visao-geral.md`.
 >
-> **Omitir este arquivo** se a Seção 4.2 da arquitetura não existir.
+> **Omitir este arquivo** se a subseção Frontend de Componentes não tiver conteúdo.
 
 ---
 
 ### 1. Stack e decisões
 
-- Framework: <da Seção 2>
-- Roteamento: <da Seção 2>
-- Gerenciamento de estado: <da Seção 2>
-- Cliente HTTP: <da Seção 2>
-- Build: <da Seção 2>
+- Framework: <de Stack Tecnológica>
+- Roteamento: <de Stack Tecnológica>
+- Gerenciamento de estado: <de Stack Tecnológica>
+- Cliente HTTP: <de Stack Tecnológica>
+- Build: <de Stack Tecnológica>
 
-Convenções da Seção 6 que afetam o frontend:
+Convenções de Decisões Arquiteturais e Trade-offs que afetam o frontend:
 - <convenção, copiada literalmente>
 
 ---
 
 ### 2. Estrutura de arquivos a criar
 
-Subtree da Seção 7, filtrado. Paths literais.
+Subtree de Estrutura do Projeto, filtrado. Paths literais.
 
 ```
-<tree da Seção 7>
+<tree de Estrutura do Projeto>
 ```
 
 ---
@@ -265,30 +282,51 @@ Subtree da Seção 7, filtrado. Paths literais.
 
 ### 4. Componentes do incremento
 
-Da Seção 4.2, filtrada pelo escopo.
+De Componentes (Frontend), apenas os do escopo.
 
 ### `<NomeDoComponente>`
 
-- Responsabilidade: <literal da Seção 4>
+- Responsabilidade: <literal de Componentes e Responsabilidades>
 - Rotas / entradas: <...>
-- Dependências de dados: <endpoints ou hooks, conforme Seção 4>
+- Dependências de dados: <endpoints ou hooks, conforme Componentes e Responsabilidades>
 - Arquivos: <paths literais>
 
 ---
 
-### 5. Definition of Done (frontend)
+### 5. Fluxos do incremento
 
-- [ ] <build passa, comando da Seção 2>
-- [ ] <componentes da Seção 4.2 funcionais>
-- [ ] <formatação e tipos alinhados ao contrato da API>
+Dos Fluxos de Integração, apenas os passos que envolvem o frontend.
+
+### `<Nome do Fluxo>`
+
+- Passos cobertos: <passos do fluxo neste incremento>
+- Casos de borda: <literais do documento>
+- Critérios de aceite: <literais do documento>
 
 ---
 
-### 6. Riscos do frontend
+### 6. Segurança e observabilidade
+
+| Requisito | Origem | Onde aplicar |
+|-----------|--------|--------------|
+| <requisito> | <Segurança e Conformidade, ou Observabilidade> | <componente ou passo> |
+
+---
+
+### 7. Definition of Done (frontend)
+
+- [ ] <build passa, comando de Stack Tecnológica>
+- [ ] <componentes de Componentes (Frontend) funcionais>
+- [ ] <formatação e tipos alinhados ao contrato da API>
+- [ ] <critérios de aceite dos fluxos atendidos>
+
+---
+
+### 8. Riscos do frontend
 
 | Risco | Mitigação |
 |-------|-----------|
-| <extrair da Seção 11> | <...> |
+| <extrair de Riscos e Mitigações> | <...> |
 
 ---
 
@@ -315,21 +353,19 @@ Da Seção 4.2, filtrada pelo escopo.
 
 ### 2. Ferramentas
 
-**Derivadas da Seção 2** — não copiar as de outro projeto.
+**Derivadas de Stack Tecnológica** — não copiar as de outro projeto.
 
 | Ferramenta | Papel |
 |------------|-------|
-| <framework de teste declarado na Seção 2> | <...> |
+| <framework de teste declarado em Stack Tecnológica> | <...> |
 | <auxiliar, se declarado> | <...> |
-
-Se a arquitetura não declara estratégia de testes, marcar
-`<não definida na arquitetura — definir antes de implementar>`.
 
 ---
 
 ### 3. Cenários por módulo
 
-Para cada módulo testável do plano:
+Para cada módulo testável do plano, incluindo os casos de borda e critérios de aceite
+dos fluxos do incremento:
 
 ### `<Módulo>`
 
@@ -347,13 +383,13 @@ Para cada módulo testável do plano:
 Arquivos de configuração de teste, com os valores que a arquitetura definir.
 
 - Localização: `<paths>`
-- Comando de execução: `<comando da Seção 2>`
-- Cobertura mínima: `<valor — definir conforme política do time>`
+- Comando de execução: `<comando de Stack Tecnológica>`
+- Cobertura mínima: `<valor declarado na arquitetura>`
 
 ---
 
 ### 5. Definition of Done (testes)
 
-- [ ] <todos os módulos da Seção 1 testados>
-- [ ] <comando da Seção 4 passa>
+- [ ] <todos os módulos de "Escopo e decisão" testados>
+- [ ] <comando de "Configuração" passa>
 - [ ] <relatório de cobertura gerado>

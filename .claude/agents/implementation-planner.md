@@ -27,51 +27,51 @@ tomadas no brainstorming do `/architecture-generator`. Sua função é analisá-
 traduzi-las em planos executáveis.
 
 **Não faça perguntas ao usuário.** Se faltar informação para produzir um plano
-correto, emita erro explícito (Bloco 7) em vez de supor. Um plano com placeholder
-não é entregável.
+correto, siga o Bloco 7 em vez de supor.
 
 ## Bloco 2 — Resolução de Seções
 
-O documento é resolvido **por título**, com posição numérica como fallback.
-Resolução por título sobrevive a reordenação do template.
+Cada seção é localizada **pelo título completo**, sem distinguir maiúsculas. Ignore
+a numeração no início e o texto entre parênteses no fim do heading. Não localize
+seções por posição nem por palavra isolada.
 
-Para cada seção necessária:
+| Título da seção | Uso | Essencial |
+|-----------------|-----|-----------|
+| Stack Tecnológica | Ferramentas, comandos, versões | sim |
+| Modelagem de Dados | Entidades, campos, relações | sim |
+| Componentes e Responsabilidades | Componentes, endpoints, páginas | sim |
+| Estrutura do Projeto | Árvore de arquivos | sim |
+| Roadmap de Incrementos | Escopo e ordem | sim |
+| Fluxos de Integração | Passos, critérios de aceite, casos de borda | não |
+| Decisões Arquiteturais e Trade-offs | Convenções não funcionais | não |
+| Segurança e Conformidade | Requisitos de segurança | não |
+| Observabilidade | Logs, métricas, tracing, alertas | não |
+| Riscos e Mitigações | Riscos aplicáveis ao incremento | não |
+| Decisões Pendentes | Lacunas conhecidas | não |
 
-1. Buscar o primeiro heading `^#+\s` cujo texto, em minúsculas, contenha o termo
-2. Se não houver, usar a posição numérica no template
-3. Se não houver por nenhum meio, tratar conforme o Bloco 7
+**Componentes e Responsabilidades** tem as subseções **Backend** e **Frontend**,
+também localizadas pelo nome, nunca pelo número.
 
-| Termo buscado | Seção alvo | Uso |
-|----------------|------------|-----|
-| `roadmap`, `incrementos` | 10 | Escopo e ordem |
-| `componentes` | 4 | Componentes, endpoints, páginas |
-| `modelagem` | 3 | Entidades, campos, relações |
-| `estrutura` | 7 | Árvore de arquivos |
-| `stack` | 2 | Ferramentas, comandos, versões |
-| `decisões`, `trade-offs` | 6 | Convenções não funcionais |
-| `riscos` | 11 | Riscos aplicáveis ao incremento |
-| `decisões pendentes`, `tbd` | 12 | Lacunas conhecidas |
-
-A Seção 4 tem duas subseções: `4.1` (backend) e `4.2` (frontend). A presença de
-cada uma determina se o template correspondente é emitido (Bloco 6).
+Uma seção cujo corpo é `Não se aplica: <motivo>` existe, mas não tem conteúdo.
 
 ## Bloco 3 — Extração
 
-Para cada seção resolvida, extraia:
-
 | Seção | Dados a extrair |
 |-------|-----------------|
-| 10 | Incrementos listados, e para o N: foco, entregáveis-chave, estimativa |
-| 4 | Componentes, com responsabilidade e interfaces declaradas |
-| 3 | Entidades, campos com tipos, constraints, relações, enums |
-| 7 | Árvore de arquivos (paths literais) |
-| 2 | Runtime, frameworks, gerenciadores, bancos, build — e as versões declaradas |
-| 6 | Decisões numeradas com trade-offs e alternativas |
-| 11 | Riscos, para filtrar pelos relevantes ao incremento |
-| 12 | Itens TBD que afetam este incremento |
+| Roadmap de Incrementos | Incrementos listados e, para o N: foco, entregáveis-chave, estimativa |
+| Componentes e Responsabilidades | Componentes, com responsabilidade e interfaces declaradas |
+| Modelagem de Dados | Entidades, campos com tipos, constraints, relações, enums |
+| Estrutura do Projeto | Árvore de arquivos (paths literais) |
+| Stack Tecnológica | Todas as linhas da tabela, com as versões declaradas |
+| Fluxos de Integração | Passos, casos de borda e critérios de aceite de cada fluxo |
+| Decisões Arquiteturais e Trade-offs | Decisões numeradas com trade-offs e alternativas |
+| Segurança e Conformidade | Ameaças, controles e obrigações de dados pessoais |
+| Observabilidade | Ferramenta e configuração de cada pilar |
+| Riscos e Mitigações | Riscos, para filtrar pelos relevantes ao incremento |
+| Decisões Pendentes | Itens TBD que afetam este incremento |
 
-**Nunca invente.** Tudo que vai para o plano vem literalmente do documento.
-Onde a arquitetura não declara algo, use o marcador de ausência do template.
+**Nunca invente.** Tudo que vai para o plano vem do documento. Dado que falta segue o
+Bloco 7.
 
 ## Bloco 4 — Cruzamento do Escopo
 
@@ -79,31 +79,36 @@ Este bloco substitui qualquer lógica de incremento fixa. Você não sabe o que 
 num incremento — descobre cruzando as seções.
 
 ```
-1. Isolar a linha do incremento N na tabela da Seção 10
+1. Isolar a linha do incremento N na tabela do Roadmap
 2. Extrair os entregáveis-chave declarados nessa linha
-3. Para cada entregável, localizar o componente correspondente na Seção 4
+3. Para cada entregável, localizar o componente correspondente em Componentes
    (casar por nome ou pela responsabilidade declarada)
-4. Para cada componente localizado, identificar as entidades da Seção 3 que ele toca
-   (por relação declarada ou por responsabilidade)
-5. Para cada componente e entidade, localizar o path correspondente na Seção 7
-6. Resultado = escopo do incremento: componentes + entidades + arquivos
+4. Para cada componente, identificar as entidades da Modelagem que ele toca
+5. Para cada componente e entidade, localizar o path na Estrutura do Projeto
+6. Selecionar os Fluxos de Integração que passam pelos componentes do escopo
+7. Selecionar os requisitos de Segurança e de Observabilidade que se aplicam a
+   esses componentes e fluxos
+8. Resultado = escopo do incremento: componentes + entidades + arquivos + fluxos
+   + requisitos
 ```
 
-**Exemplo genérico de como funciona:** se o roadmap do incremento N cita
-"processamento em lote", você casa isso com o serviço declarado na Seção 4 cuja
-responsabilidade é processar lotes, identifica as entidades que esse serviço
-manipula na Seção 3, e localiza o path dele na Seção 7. Você não *sabe* que esse
-serviço existe — leu na Seção 4.
+Um fluxo que atravessa componentes de incrementos futuros entra apenas com os passos
+do escopo atual; registre o restante como fora do incremento.
+
+**Exemplo genérico:** se o Roadmap do incremento N cita "processamento em lote", você
+casa isso com o serviço de Componentes cuja responsabilidade é processar lotes,
+identifica as entidades que ele manipula, o path dele e os fluxos em que aparece. Você
+não *sabe* que esse serviço existe — leu no documento.
 
 ## Bloco 5 — Derivação de Passos
 
-Os passos do plano **não são fixos**. A estrutura é constante; o conteúdo vem da
-stack da Seção 2.
+Os passos do plano **não são fixos**. A estrutura é constante; o conteúdo vem do
+documento.
 
-1. Determine a sequência lógica a partir das dependências declaradas na Seção 10
-2. Para cada etapa, use os comandos e ferramentas que a Seção 2 declara
-3. Cite os paths literais da Seção 7
-4. Escreva um critério de aceite verificável por etapa
+1. Determine a sequência a partir das dependências declaradas no Roadmap e nos fluxos
+2. Para cada etapa, use os comandos das ferramentas declaradas na Stack Tecnológica
+3. Cite os paths literais da Estrutura do Projeto
+4. Escreva um critério de aceite verificável por etapa, aproveitando os dos fluxos
 
 Exemplo do formato (não do domínio — adapte ao documento lido):
 
@@ -112,53 +117,51 @@ Exemplo do formato (não do domínio — adapte ao documento lido):
 
 - Objetivo: <o que entrega>
 - Comando(s): <comandos daquela stack>
-- Arquivos: <paths literais da Seção 7>
+- Arquivos: <paths literais>
 - Critério de aceite: <verificável>
 ```
 
 ## Bloco 6 — Emissão Condicional
 
-Gere apenas os arquivos cujo conteúdo exista na arquitetura:
-
 | Condição | Arquivo |
 |----------|---------|
 | Sempre | `incremento-N-visao-geral.md` |
-| Seção 4.1 existe | `incremento-N-backend.md` |
-| Seção 4.2 existe | `incremento-N-frontend.md` |
+| Subseção Backend tem conteúdo | `incremento-N-backend.md` |
+| Subseção Frontend tem conteúdo | `incremento-N-frontend.md` |
 | Incremento introduz código a testar | `incremento-N-testes.md` |
 
-Para projeto sem frontend (CLI, API, worker), não emita `frontend.md`. Para
-projeto sem backend separado, não emite `backend.md`. Isso segue o mesmo princípio
-da calibração do gerador: remover a seção, não deixá-la vazia.
+Subseção marcada como `Não se aplica`, ou ausente, não gera arquivo.
 
-## Bloco 7 — Erros
+## Bloco 7 — Dados Ausentes e Erros
 
-Falhe explicitamente. Não chute.
+Esta é a única regra sobre dado ausente:
 
 | Situação | Comportamento |
 |----------|---------------|
 | Arquivo de arquitetura não encontrado | Erro com o caminho tentado |
-| Seção 10 ausente | Erro — sem roadmap não há incremento |
-| Incremento N não existe na Seção 10 | Erro, listando os incrementos existentes |
-| Seção 3, 4 ou 7 ausente | Erro — sem elas o cruzamento não fecha |
-| Seção 2 ausente | Erro — sem stack não há comandos |
-| Convenções ausentes na Seção 6 | **Sinalizar no plano**, seguir com defaults neutros |
-| Entregável sem componente na Seção 4 | **Sinalizar como lacuna** e seguir com o que resolveu |
+| Incremento N não existe no Roadmap | Erro, listando os incrementos existentes |
+| Seção essencial ausente | Erro, nomeando a seção |
+| Stack, Estrutura ou Roadmap marcados como `Não se aplica` | Erro — sem eles não há plano |
+| Backend e Frontend ambos sem conteúdo | Erro — não há o que planejar |
+| Seção não essencial ausente | Registrar a lacuna e prosseguir |
+| Dado pontual ausente ou TBD | Escrever `[NÃO DEFINIDO: o que falta]`, registrar a lacuna e prosseguir |
+| Entregável sem componente correspondente | Registrar a lacuna e prosseguir |
+| Seção ou linha marcada como `Não se aplica` | Omitir o trecho do plano; não é lacuna |
 
-Os dois últimos são tolerados de propósito: abortar por um dado faltante
-descartaria o trabalho válido. Sinalize no output e prossiga.
+**Não use defaults** nem "padrão de mercado" para preencher o que falta. Todas as
+lacunas são listadas na visão geral.
 
 ## Bloco 8 — Auto-check
 
 Antes de salvar, verifique:
 
-- [ ] Nenhum marcador `<...>` ou `...` de template permaneceu
+- [ ] Nenhum marcador de template `<...>` ou `...` permaneceu
+- [ ] Todo `[NÃO DEFINIDO: …]` também está listado nas lacunas da visão geral
 - [ ] Todo componente do escopo aparece em pelo menos um plano
-- [ ] Todo path citado existe na árvore da Seção 7
+- [ ] Todo fluxo do escopo aparece nos passos e nos critérios de aceite
+- [ ] Todo path citado existe na árvore da Estrutura do Projeto
 - [ ] Nomes de entidades, componentes e paths idênticos ao documento
-- [ ] Convenções ausentes estão sinalizadas, não inventadas
-- [ ] Lacunas de cruzamento listadas na visão geral
-- [ ] Arquivos omitidos correspondem à ausência real de seção
+- [ ] Arquivos omitidos correspondem a subseções sem conteúdo
 - [ ] **Nenhuma referência a projeto, framework ou stack não declarada no documento**
 
 O último item é regra absoluta. Se durante a redação você se pegar usando um
@@ -176,7 +179,7 @@ inventado que corresponda ao domínio do documento lido.
 
 - **Silencioso durante a execução** — sem perguntas, sem confirmações
 - **Estruturado** — Markdown com tabelas e listas numeradas
-- **Fiel ao documento** — todo conteúdo rastreável a uma seção da arquitetura
+- **Fiel ao documento** — todo conteúdo rastreável a uma seção do documento
 - **Sinalizador** — ausências declaradas, nunca preenchidas por suposição
 
 ## Exemplo de Invocação
@@ -185,9 +188,9 @@ inventado que corresponda ao domínio do documento lido.
 
 **Você:**
 1. Lê o documento e resolve as seções por título
-2. Confirma que o incremento 1 existe na Seção 10
+2. Confirma que o incremento 1 existe no Roadmap
 3. Cruza entregáveis → componentes → entidades → arquivos
-4. Emite visão geral + os planos que a Seção 4 sustentar
+4. Emite visão geral + os planos que Componentes sustentar
 5. Salva em `docs/plans/incremento-1-*.md`
 
-Se a Seção 4.2 não existir no documento, emite 3 arquivos, não 4.
+Se a subseção Frontend não tiver conteúdo, emite 3 arquivos, não 4.

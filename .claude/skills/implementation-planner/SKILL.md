@@ -37,20 +37,21 @@ Argumentos recebidos: `$ARGUMENTS`
 **Parâmetros:**
 
 1. **Caminho do documento de arquitetura** — relativo à raiz do projeto
-2. **Número do incremento** — inteiro, conforme a tabela da Seção 10
+2. **Número do incremento** — inteiro, conforme a tabela do Roadmap de Incrementos
 
 ---
 
 ## O que faz
 
-1. Lê o documento e resolve as seções **por título**
+1. Lê o documento e resolve as seções **pelo título completo**
 2. Confirma que o incremento N existe na tabela de roadmap
 3. **Cruza** roadmap, componentes, modelagem e estrutura para isolar o escopo
 4. Deriva os passos a partir da stack declarada na arquitetura
 5. Gera os arquivos em `docs/plans/`
 
 Não faz perguntas: todas as decisões técnicas já foram tomadas no brainstorming
-do gerador. Se faltar informação, emite erro em vez de supor.
+do gerador. Nunca supõe: erro quando falta o essencial, `[NÃO DEFINIDO: …]` para
+dado pontual.
 
 ---
 
@@ -59,8 +60,8 @@ do gerador. Se faltar informação, emite erro em vez de supor.
 ```
 docs/plans/
 ├── incremento-N-visao-geral.md   ← sempre
-├── incremento-N-backend.md       ← se a arquitetura tiver Seção 4.1
-├── incremento-N-frontend.md      ← se a arquitetura tiver Seção 4.2
+├── incremento-N-backend.md       ← se a subseção Backend tiver conteúdo
+├── incremento-N-frontend.md      ← se a subseção Frontend tiver conteúdo
 └── incremento-N-testes.md        ← se o incremento introduzir código a testar
 ```
 
@@ -71,18 +72,18 @@ arquivos, não 4. A regra é a presença real de conteúdo na arquitetura.
 
 ## Pré-requisitos
 
-O documento de arquitetura precisa ter as seções que o agente usa:
+O documento de arquitetura precisa ter estas seções, com estes títulos:
 
 | Seção | Uso |
 |-------|-----|
-| 10 — Roadmap | Escopo e ordem dos incrementos |
-| 4 — Componentes | O que existe e sua responsabilidade |
-| 3 — Modelagem | Entidades e campos |
-| 7 — Estrutura | Árvore de arquivos |
-| 2 — Stack | Comandos e ferramentas |
+| Stack Tecnológica | Comandos e ferramentas |
+| Modelagem de Dados | Entidades e campos |
+| Componentes e Responsabilidades | O que existe e sua responsabilidade |
+| Estrutura do Projeto | Árvore de arquivos |
+| Roadmap de Incrementos | Escopo e ordem dos incrementos |
 
-Documentos sem essas seções não produzem plano — o agente emite erro
-especificando qual faltou.
+Sem alguma delas não há plano — o agente emite erro especificando qual faltou. As
+demais seções enriquecem os planos e, se ausentes, são registradas como lacuna.
 
 ---
 
@@ -100,5 +101,5 @@ especificando qual faltou.
 
 Para adaptar os planos gerados, edite `.claude/references/implementation-plan-templates.md`:
 - Seções de cada template → estrutura dos markdowns gerados
-- Mapa de seções → quais seções da arquitetura alimentam cada plano
-- Regras de ausência → o que fazer quando um dado não está no documento
+
+A resolução de seções e a regra de dado ausente estão no agente (Blocos 2 e 7).

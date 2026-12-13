@@ -50,11 +50,11 @@ Roda em um subagente isolado (`context: fork`), com as instruções de
 `agents/implementation-planner.md`.
 
 Funciona como função pura: **não faz perguntas**. Todas as decisões técnicas já
-foram tomadas no brainstorming. Se faltar informação para um plano correto,
-emite erro em vez de supor.
+foram tomadas no brainstorming. Nunca supõe: emite erro quando falta uma seção
+essencial e marca `[NÃO DEFINIDO: …]` quando falta um dado pontual.
 
 O escopo do incremento é derivado do cruzamento entre as seções do documento —
-roadmap, componentes, modelagem e estrutura —, e os passos são derivados da stack
+roadmap, componentes, modelagem, estrutura e fluxos —, e os passos são derivados da stack
 declarada. Por isso funciona para qualquer stack, sem assumir nada.
 
 Emite de 3 a 4 arquivos em `docs/plans/`:
@@ -62,8 +62,8 @@ Emite de 3 a 4 arquivos em `docs/plans/`:
 | Arquivo | Condição |
 |---------|----------|
 | `incremento-N-visao-geral.md` | sempre |
-| `incremento-N-backend.md` | documento tem Seção 4.1 |
-| `incremento-N-frontend.md` | documento tem Seção 4.2 |
+| `incremento-N-backend.md` | subseção Backend tem conteúdo |
+| `incremento-N-frontend.md` | subseção Frontend tem conteúdo |
 | `incremento-N-testes.md` | incremento introduz código a testar |
 
 Para CLI, API ou worker — que não têm camada de frontend — são 3 arquivos, não 4.
@@ -130,11 +130,12 @@ Cada workflow tem a skill e a referência; os planners têm também um agente.
 
 ## Notas de manutenção
 
-**Resolução de seções por título.** O `implementation-planner` resolve as seções
-do documento por título, com a posição numérica como fallback. Por título
-sobrevive a reordenação do template; por número quebra em silêncio — foi o que
-quebrou no planner do finance-app, que lia a Seção 8 enquanto o gerador escrevia
-o roadmap na Seção 10.
+**Resolução de seções por título.** O `implementation-planner` localiza as seções
+pelo título completo, sem fallback por posição. O gerador escreve sempre as 12
+seções e marca `Não se aplica: <motivo>` no que não couber ao projeto. Renomear um
+título no gerador exige atualizar o agente. Referências por número quebram em
+silêncio — foi o que aconteceu no planner do finance-app, que lia a Seção 8 enquanto
+o gerador escrevia o roadmap na Seção 10.
 
 **Isolamento entre workflows.** Os workflows genéricos não referenciam nada do
 finance-app. Ao escrever nesses arquivos, não use conhecimento de outro projeto

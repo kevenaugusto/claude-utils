@@ -47,8 +47,8 @@ restrições reais, não por hype.
 |---|---|---|
 | 1 | **Modelo da Aplicação** | "O usuário final interage como?" (Web/Desktop/Mobile/CLI/API/Híbrido) |
 | 2 | **Arquitetura de Alto Nível** | "Como componentes se organizam?" (Modular Monolith/Microservices/Serverless/Clean/Hexagonal/Event-driven) |
-| 3 | **Linguagem / Backend** | "Qual stack backend?" (Python/FastAPI, Node/NestJS, Go, Rust, Java, .NET) |
-| 4 | **Frontend** | "Qual stack frontend?" (React/Vue/Svelte + TS, Next/Remix/Astro, nativo) |
+| 3 | **Linguagem / Backend** | "Qual stack backend?" (Python/FastAPI, Node/NestJS, Go, Rust, Java, .NET; gerenciador de dependências e validação) |
+| 4 | **Frontend** | "Qual stack frontend?" (React/Vue/Svelte + TS, Next/Remix/Astro, nativo; roteamento e cliente HTTP) |
 | 5 | **Banco de Dados** | "Onde dados vivem?" (SQL/NoSQL/NewSQL/embedded + ORM) |
 | 6 | **Infraestrutura / Deploy** | "Onde roda?" (Local-only/Docker/VPS/Cloud/Serverless/K8s) |
 | 7 | **Auth / Autorização** | "Quem acessa o quê?" (Próprio/JWT, OAuth/OIDC, mTLS, RBAC/ABAC) |
@@ -144,7 +144,7 @@ Se houver conflito, avise antes de avançar:
 | ... | ... | ... | ... | ... |
 | 12 | Dados Sensíveis / LGPD | TBD | <o que falta definir> | ⏳ TBD |
 
-**Itens TBD:** <lista> — entram como placeholder na Seção 12.
+**Itens TBD:** <lista> — entram como placeholder em **Decisões Pendentes**.
 
 **Tudo correto? Posso gerar o arquivo `docs/architecture/<slug>-architecture.md`?**
 ```
@@ -158,7 +158,7 @@ Só gere o arquivo depois da confirmação.
 Gere o arquivo com o template da seção **Output Final**, criando
 `docs/architecture/` se não existir. O documento está pronto quando:
 
-- **Tem as 12 seções preenchidas**, sem placeholders `<...>` ou `...` restantes (itens TBD vão para a Seção 12)
+- **Tem as 12 seções preenchidas**, sem placeholders `<...>` ou `...` restantes (itens TBD vão para **Decisões Pendentes**)
 - **Diagramas ASCII legíveis** em Visão Geral, Modelagem (ER), Fluxos e Estrutura
 - **Decisões numeradas (D1, D2...)** com alternativas e trade-off principal explícito
 - **Entidades com tipos concretos**, constraints, FKs e enums — não "campo1, campo2"
@@ -167,11 +167,14 @@ Gere o arquivo com o template da seção **Output Final**, criando
 - **Riscos com probabilidade, impacto e mitigação concreta**
 - **700+ linhas** como referência de densidade
 
-Se algum item não se aplica ao projeto, remova a seção em vez de deixá-la vazia.
+**Nunca remova nem renomeie seções.** As 12 seções e as subseções Backend e Frontend
+aparecem sempre, com os títulos do template, pois o `/implementation-planner` as
+localiza pelo título. Se uma não se aplica ao projeto, o corpo dela é apenas
+`Não se aplica: <motivo>`. O mesmo vale para uma linha da tabela de stack.
 
 Depois de salvar, informe o caminho e sugira os próximos passos: revisar com o time,
-criar ADRs para as decisões principais, definir critérios de aceite para os fluxos da
-Seção 5 e gerar os planos com `/implementation-planner "<arquivo>" 1`.
+criar ADRs para as decisões principais, definir critérios de aceite para os
+fluxos de integração e gerar os planos com `/implementation-planner "<arquivo>" 1`.
 
 ---
 
@@ -204,6 +207,11 @@ Seção 5 e gerar os planos com `/implementation-planner "<arquivo>" 1`.
 | Build Tool | ... | ... | ... |
 | Estado Server | ... | ... | ... |
 | Estado UI | ... | ... | ... |
+| Gerenciador de Dependências | ... | ... | ... |
+| Validação | ... | ... | ... |
+| Roteamento | ... | ... | ... |
+| Cliente HTTP | ... | ... | ... |
+| Testes | ... | ... | ... |
 
 ---
 
@@ -227,7 +235,7 @@ Seção 5 e gerar os planos com `/implementation-planner "<arquivo>" 1`.
 
 ---
 
-## 5. Fluxos de Integração (ASCII + detalhes)
+## 5. Fluxos de Integração
 Um subsection por fluxo principal do domínio, numerado conforme a quantidade real.
 Para cada fluxo: diagrama ASCII rotulado + passo a passo numerado + edge cases + critérios de aceite.
 
@@ -256,7 +264,8 @@ Para cada fluxo: diagrama ASCII rotulado + passo a passo numerado + edge cases +
 
 ---
 
-## 7. Estrutura do Projeto (tree ASCII)
+## 7. Estrutura do Projeto
+Árvore ASCII com os paths do projeto.
 
 ---
 
