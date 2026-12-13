@@ -26,8 +26,8 @@ produzidos pelo primeiro.
 ### `/architecture-generator "<ideia + restrições + funcionalidades>"`
 
 Conduz um brainstorming de **12 dimensões, uma por vez**, e gera um documento de
-arquitetura de ~700 linhas com 12 seções. Roda na conversa principal; não usa
-subagente.
+arquitetura com 12 seções, de extensão proporcional ao porte do projeto. Roda na
+conversa principal; não usa subagente.
 
 Em cada dimensão o Claude mostra 2–3 opções com prós/contras, dá uma
 recomendação fundamentada, e devolve o controle: você responde `A`, `B`, `C`,
@@ -120,19 +120,35 @@ O layout `skills/<nome>/SKILL.md` é o suportado. Arquivo `.md` solto direto em
 
 ---
 
-## Uso em outro projeto
+## Instalação em um projeto
 
-Copie os arquivos necessários, preservando a estrutura de diretórios:
+As skills são instaladas **por projeto**, não globalmente. Os comandos abaixo baixam
+os arquivos do GitHub para o `.claude/` do projeto atual. Rode-os **na raiz do
+projeto**.
+
+### Arquitetura + planos
 
 ```bash
-# só o fluxo de arquitetura + planos
-mkdir -p /outro-projeto/.claude/{skills,agents,references}
-cp -r .claude/skills/{architecture-generator,implementation-planner} /outro-projeto/.claude/skills/
-cp .claude/agents/implementation-planner.md /outro-projeto/.claude/agents/
-cp .claude/references/implementation-plan-templates.md /outro-projeto/.claude/references/
+tmp="$(mktemp -d)" && git clone --depth 1 https://github.com/kevenaugusto/claude-utils.git "$tmp" && \
+mkdir -p .claude/skills .claude/agents .claude/references && \
+cp -R "$tmp/.claude/skills/architecture-generator" "$tmp/.claude/skills/implementation-planner" .claude/skills/ && \
+cp "$tmp/.claude/agents/implementation-planner.md" .claude/agents/ && \
+cp "$tmp/.claude/references/implementation-plan-templates.md" .claude/references/
 ```
 
-O `architecture-generator` é só a skill; cada planner tem skill, agente e templates.
+### Só a arquitetura
+
+```bash
+tmp="$(mktemp -d)" && git clone --depth 1 https://github.com/kevenaugusto/claude-utils.git "$tmp" && \
+mkdir -p .claude/skills && \
+cp -R "$tmp/.claude/skills/architecture-generator" .claude/skills/
+```
+
+Depois, abra uma sessão nova do Claude Code no projeto para os slash commands
+aparecerem.
+
+Rodar os comandos de novo atualiza a instalação e **substitui** esses arquivos,
+inclusive ajustes locais.
 
 ---
 
@@ -150,8 +166,9 @@ finance-app. Ao escrever nesses arquivos, não use conhecimento de outro projeto
 como exemplo: o guardião é o auto-check do agente, que exige que nenhuma stack
 não declarada no documento lido apareça no plano.
 
-**Regenerar documento.** Se rodar o `/architecture-generator` de novo sobre o
-mesmo projeto, sobrescreve o `.md`. Guarde o anterior se quiser comparar.
+**Regenerar.** O `/architecture-generator` pede autorização antes de sobrescrever um
+documento existente. O `/implementation-planner` não sobrescreve: se já houver
+planos do incremento, mova ou remova os arquivos antes de rodar de novo.
 
 **Convenções técnicas** — thresholds de cobertura, serialização de valores
 monetários, StrEnum, escolha de ORM — nos arquivos do finance-app são específicas

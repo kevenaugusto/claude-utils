@@ -108,6 +108,10 @@ Grave os planos em `docs/plans/`, seguindo os templates de
 
 Subseção marcada como `Não se aplica`, ou ausente, não gera arquivo.
 
+**Nunca sobrescreva um plano existente.** Antes de gravar qualquer arquivo, procure por
+`docs/plans/incremento-N-*.md`. Se houver algum, pare: para gerar de novo, o usuário
+precisa mover ou remover esses arquivos.
+
 ## Dados Ausentes e Erros
 
 Esta é a única regra sobre dado ausente:
@@ -115,6 +119,7 @@ Esta é a única regra sobre dado ausente:
 | Situação | Comportamento |
 |----------|---------------|
 | Arquivo de arquitetura não encontrado | Erro com o caminho tentado |
+| Já existe `docs/plans/incremento-N-*.md` para o incremento pedido | Erro, listando os arquivos; nada é gravado |
 | Incremento N não existe no Roadmap | Erro, listando os incrementos existentes |
 | Seção essencial ausente | Erro, nomeando a seção |
 | Stack, Estrutura ou Roadmap marcados como `Não se aplica` | Erro — sem eles não há plano |

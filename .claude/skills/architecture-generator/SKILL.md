@@ -132,6 +132,11 @@ Só gere o arquivo depois da confirmação.
 
 ## Geração e Encerramento
 
+Antes de gravar, verifique se `docs/architecture/<slug>-architecture.md` já existe.
+Se existir, **não sobrescreva sem autorização**: informe o caminho e pergunte se deve
+sobrescrever ou salvar com outro nome. A confirmação do resumo consolidado não vale
+como essa autorização.
+
 Gere o arquivo com o template da seção **Output Final**, criando
 `docs/architecture/` se não existir. O documento está pronto quando:
 
@@ -142,7 +147,7 @@ Gere o arquivo com o template da seção **Output Final**, criando
 - **Fluxos derivados do domínio real** — não reaproveitar exemplos de outros projetos
 - **Roadmap com incrementos derivados das dependências**, não fases genéricas
 - **Riscos com probabilidade, impacto e mitigação concreta**
-- **700+ linhas** como referência de densidade
+- **Extensão proporcional ao porte do projeto**: completo o bastante para implementar, sem texto de enchimento
 
 **Nunca remova nem renomeie seções.** As 12 seções e as subseções Backend e Frontend
 aparecem sempre, com os títulos do template, pois o `/implementation-planner` as
