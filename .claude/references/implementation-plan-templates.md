@@ -11,7 +11,8 @@
 ---
 
 As seções citadas pelo nome são as do documento de arquitetura. A resolução delas e a
-regra para dado ausente estão no agente (Blocos 2 e 7).
+regra para dado ausente estão no agente (seções "Resolução e Extração de Seções" e "Dados
+Ausentes e Erros").
 
 ---
 
@@ -41,7 +42,7 @@ Convenção ausente na arquitetura segue a regra de dado ausente do agente.
 | `incremento-N-visao-geral.md` (este) | Escopo, decisões, sequência, DoD |
 | `incremento-N-backend.md` | <ou "omitido — sem camada de backend"> |
 | `incremento-N-frontend.md` | <ou "omitido — sem camada de frontend"> |
-| `incremento-N-testes.md` | Planos de teste |
+| `incremento-N-testes.md` | <ou "omitido — sem código a testar"> |
 
 ---
 
@@ -75,8 +76,8 @@ importante** — é a fronteira do que será feito.
 ### 3. Sequência global de execução
 
 1. **Dados** — <entidades e migrações deste incremento>
-2. **Backend** — <componentes de Componentes (Backend)>
-3. **Frontend** — <componentes de Componentes (Frontend)>
+2. **Backend** — <componentes de Componentes (Backend); omitir a linha se não houver>
+3. **Frontend** — <componentes de Componentes (Frontend); omitir a linha se não houver>
 4. **Integração** — <como as pontas se conectam>
 5. **Validação** — <como verificar, conforme comandos de Stack Tecnológica>
 
@@ -107,6 +108,8 @@ Critérios mensuráveis, derivados do escopo:
 ---
 
 ### 6. Próximos passos
+
+Liste apenas os arquivos gerados:
 
 1. Executar `incremento-N-backend.md`
 2. Executar `incremento-N-frontend.md`

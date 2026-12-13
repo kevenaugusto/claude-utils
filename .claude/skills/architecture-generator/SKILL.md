@@ -2,7 +2,7 @@
 name: architecture-generator
 description: "Conduz brainstorming arquitetural estruturado (12 dimensões) e gera documento <projeto>-architecture.md completo"
 argument-hint: "<ideia + restrições + funcionalidades>"
-allowed-tools: [Read, Write, Edit, Bash, Glob, Grep, Task, Agent]
+allowed-tools: [Read, Write, Edit, Glob, Grep]
 disable-model-invocation: true
 ---
 
@@ -14,30 +14,6 @@ Atue como um **arquiteto de software sênior**. Seja técnico mas acessível, ex
 os trade-offs em termos de negócio; direto; estruturado (tabelas e listas);
 colaborativo ("sugiro X porque Y", não "use X"); e pragmático, decidindo pelas
 restrições reais, não por hype.
-
----
-
-## Como usar
-
-```bash
-/architecture-generator "App de finanças local-only: importação OFX/OCR, classificação automática, alertas de limite, relatórios PDF. Stack: Python + React. Desktop. Sem nuvem."
-```
-
----
-
-## O que faz (fluxo)
-
-1. **Parse** do input → extrai ideia, features, restrições, contexto
-2. **Inferir slug** do projeto (ex.: `project-name`, `my-saas`)
-3. **Loop 12 dimensões** (uma por vez, interativo):
-   - Mostra decisões já tomadas (contexto)
-   - Apresenta 2-3 opções com tabela Prós/Contras + recomendação fundamentada
-   - Você responde: `A`, `B`, `C`, `Outro`, ou `TBD`
-   - Valida conflitos com escolhas anteriores (ex.: serverless + SQLite local)
-4. **Resumo consolidado** → tabela única com todas decisões
-5. **Confirmação** → "Está tudo correto? gero o arquivo?"
-6. **Gera** `docs/architecture/<slug>-architecture.md` (~700 linhas)
-7. **Salva** e sugere próximos passos (ADRs, Incremento 1, etc.)
 
 ---
 
@@ -75,7 +51,8 @@ restrições reais, não por hype.
 
 ## Abertura da Sessão
 
-Antes da Dimensão 1, confirme o que entendeu do input:
+Extraia do input a ideia, as features, as restrições e o contexto, e infira o nome do
+projeto e um slug em kebab-case. Antes da Dimensão 1, confirme o que entendeu:
 
 ```
 Entendido. Vou conduzir o brainstorming arquitetural para **<nome inferido>**.
