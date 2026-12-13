@@ -62,8 +62,7 @@ Esta skill conduz um **brainstorming arquitetural estruturado e interativo** (um
 
 | Arquivo | Papel |
 |---|---|
-| `.claude/skills/architecture-generator/SKILL.md` | **Skill** — define o slash command, o fluxo, as 12 dimensões, os princípios, o formato de apresentação, os conflitos conhecidos e o template de saída (12 seções) |
-| `.claude/agents/architecture-generator.md` | **Agente** — versão à parte da metodologia, com estilo de comunicação. A skill não o invoca nem manda lê-lo |
+| `.claude/skills/architecture-generator/SKILL.md` | **Skill** — define o slash command, o fluxo, as 12 dimensões, os princípios, os formatos de apresentação, os conflitos conhecidos, os critérios de qualidade e o template de saída (12 seções) |
 | `.claude/references/architecture-generator-guide.md` | **Este arquivo** — guia de uso, exemplos, personalização e troubleshooting. A skill não manda lê-lo |
 
 ---
@@ -74,11 +73,8 @@ Ao rodar `/architecture-generator "..."`, o conteúdo do `SKILL.md` entra como
 instrução na conversa principal, com o seu texto como argumento. O frontmatter não
 define `context: fork` nem `agent:`, e o corpo não pede a delegação.
 
-- `allowed-tools` inclui `Task` e `Agent`: isso libera o uso das ferramentas, mas
-  não obriga a chamada ao agente.
 - `disable-model-invocation: true`: só você dispara a skill.
-- O agente `architecture-generator` existe à parte e pode ser chamado
-  explicitamente. Ele cita a skill e este guia como instruções a seguir.
+- Este workflow não tem agente: a skill é autossuficiente.
 
 ---
 
@@ -100,9 +96,8 @@ O que vale para o `/architecture-generator` é o que está em
 - Seção **Princípios do Brainstorming** → conduta durante a sessão
 - Seção **Formato de Apresentação por Dimensão** → como as opções aparecem
 - Seção **Conflitos Conhecidos** → adicione regras do seu contexto
-
-O **estilo de comunicação** está em `.claude/agents/architecture-generator.md` e só
-se aplica quando o agente é chamado ou o arquivo é lido.
+- Seção **Geração e Encerramento** → critérios de documento pronto
+- Parágrafo de abertura → tom de voz
 
 ---
 
@@ -136,18 +131,8 @@ se aplica quando o agente é chamado ou o arquivo é lido.
 
 ## Calibração de Qualidade
 
-Um documento de arquitetura está pronto quando:
-
-- **Tem as 12 seções preenchidas** — sem placeholders `<...>` ou `...` restantes
-- **Diagramas ASCII legíveis** em Visão Geral, Modelagem (ER), Fluxos e Estrutura
-- **Decisões numeradas (D1, D2...)** com alternativas e trade-off principal explícito
-- **Entidades com tipos concretos**, constraints, FKs e enums — não "campo1, campo2"
-- **Fluxos derivados do domínio real** — não reaproveitar exemplos de outros projetos
-- **Roadmap com incrementos derivados das dependências**, não fases genéricas
-- **Riscos com probabilidade, impacto e mitigação concreta**
-- **700+ linhas** como referência de densidade
-
-Se algum item não se aplica ao projeto, remover a seção em vez de deixar vazia.
+Os critérios de documento pronto estão em
+`.claude/skills/architecture-generator/SKILL.md`, seção **Geração e Encerramento**.
 
 ---
 

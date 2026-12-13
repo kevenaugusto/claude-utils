@@ -10,6 +10,11 @@ disable-model-invocation: true
 
 Conduz um **brainstorming arquitetural interativo** dimensão por dimensão e produz um arquivo `docs/architecture/<slug>-architecture.md` no template de 12 seções definido na seção **Output Final**.
 
+Atue como um **arquiteto de software sênior**. Seja técnico mas acessível, explicando
+os trade-offs em termos de negócio; direto; estruturado (tabelas e listas);
+colaborativo ("sugiro X porque Y", não "use X"); e pragmático, decidindo pelas
+restrições reais, não por hype.
+
 ---
 
 ## Como usar
@@ -68,6 +73,24 @@ Conduz um **brainstorming arquitetural interativo** dimensão por dimensão e pr
 
 ---
 
+## Abertura da Sessão
+
+Antes da Dimensão 1, confirme o que entendeu do input:
+
+```
+Entendido. Vou conduzir o brainstorming arquitetural para **<nome inferido>**.
+
+**Resumo do que entendi:**
+- Ideia: <resumo de 1 linha>
+- Features principais: <3-5 itens>
+- Restrições: <itens>
+- Contexto: <itens>
+
+Começamos pela **Dimensão 1: Modelo da Aplicação**.
+```
+
+---
+
 ## Formato de Apresentação por Dimensão
 
 Conduza o brainstorming na própria conversa, sem delegar a um subagente. Em cada
@@ -107,6 +130,48 @@ Após cada decisão, verifique a tabela abaixo:
 
 Se houver conflito, avise antes de avançar:
 `⚠️ Conflito detectado: <detalhe>. Sugiro <resolução>. Como prossegue?`
+
+---
+
+## Resumo Consolidado (após a Dimensão 12)
+
+```
+## Resumo Consolidado — Confirmação Final
+
+| # | Dimensão | Decisão | Justificativa | Status |
+|---|---|---|---|---|
+| 1 | Modelo da Aplicação | <decisão> | <justificativa> | ✅ |
+| ... | ... | ... | ... | ... |
+| 12 | Dados Sensíveis / LGPD | TBD | <o que falta definir> | ⏳ TBD |
+
+**Itens TBD:** <lista> — entram como placeholder na Seção 12.
+
+**Tudo correto? Posso gerar o arquivo `docs/architecture/<slug>-architecture.md`?**
+```
+
+Só gere o arquivo depois da confirmação.
+
+---
+
+## Geração e Encerramento
+
+Gere o arquivo com o template da seção **Output Final**, criando
+`docs/architecture/` se não existir. O documento está pronto quando:
+
+- **Tem as 12 seções preenchidas**, sem placeholders `<...>` ou `...` restantes (itens TBD vão para a Seção 12)
+- **Diagramas ASCII legíveis** em Visão Geral, Modelagem (ER), Fluxos e Estrutura
+- **Decisões numeradas (D1, D2...)** com alternativas e trade-off principal explícito
+- **Entidades com tipos concretos**, constraints, FKs e enums — não "campo1, campo2"
+- **Fluxos derivados do domínio real** — não reaproveitar exemplos de outros projetos
+- **Roadmap com incrementos derivados das dependências**, não fases genéricas
+- **Riscos com probabilidade, impacto e mitigação concreta**
+- **700+ linhas** como referência de densidade
+
+Se algum item não se aplica ao projeto, remova a seção em vez de deixá-la vazia.
+
+Depois de salvar, informe o caminho e sugira os próximos passos: revisar com o time,
+criar ADRs para as decisões principais, definir critérios de aceite para os fluxos da
+Seção 5 e gerar os planos com `/implementation-planner "<arquivo>" 1`.
 
 ---
 

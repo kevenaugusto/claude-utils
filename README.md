@@ -26,8 +26,8 @@ produzidos pelo primeiro.
 ### `/architecture-generator "<ideia + restrições + funcionalidades>"`
 
 Conduz um brainstorming de **12 dimensões, uma por vez**, e gera um documento de
-arquitetura de ~700 linhas com 12 seções. Roda na conversa principal, sem delegar
-ao agente.
+arquitetura de ~700 linhas com 12 seções. Roda na conversa principal; não usa
+subagente.
 
 Em cada dimensão o Claude mostra 2–3 opções com prós/contras, dá uma
 recomendação fundamentada, e devolve o controle: você responde `A`, `B`, `C`,
@@ -103,7 +103,7 @@ O layout `skills/<nome>/SKILL.md` é o suportado. Arquivo `.md` solto direto em
 
 | Slash command | Agente | Referência |
 |---------------|--------|------------|
-| `/architecture-generator` | `agents/architecture-generator.md` | `references/architecture-generator-guide.md` |
+| `/architecture-generator` | — | `references/architecture-generator-guide.md` |
 | `/implementation-planner` | `agents/implementation-planner.md` | `references/implementation-plan-templates.md` |
 | `/finance-app-implementation-planner` | `agents/finance-app-implementation-planner.md` | `references/finance-app-plan-templates.md` |
 
@@ -117,11 +117,11 @@ Copie os arquivos necessários, preservando a estrutura de diretórios:
 # só o fluxo de arquitetura + planos
 mkdir -p /outro-projeto/.claude/{skills,agents,references}
 cp -r .claude/skills/{architecture-generator,implementation-planner} /outro-projeto/.claude/skills/
-cp .claude/agents/{architecture-generator,implementation-planner}.md /outro-projeto/.claude/agents/
+cp .claude/agents/implementation-planner.md /outro-projeto/.claude/agents/
 cp .claude/references/{architecture-generator-guide,implementation-plan-templates}.md /outro-projeto/.claude/references/
 ```
 
-Cada workflow tem três arquivos: a skill, o agente e a referência.
+Cada workflow tem a skill e a referência; os planners têm também um agente.
 
 ---
 

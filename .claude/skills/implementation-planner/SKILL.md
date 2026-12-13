@@ -77,7 +77,7 @@ especificando qual faltou.
 |---------|-------|
 | `.claude/agents/implementation-planner.md` | **Agente** — resolução de seções, cruzamento, derivação, erros |
 | `.claude/references/implementation-plan-templates.md` | **Templates** — estrutura dos 4 arquivos de plano |
-| `.claude/agents/architecture-generator.md` | Produz o documento que este agente consome |
+| `.claude/skills/architecture-generator/SKILL.md` | Produz o documento que este agente consome |
 
 ---
 
