@@ -1,6 +1,6 @@
 # claude-utils
 
-Toolbox de comandos, agentes e skills reutilizáveis para Claude Code. Os arquivos
+Toolbox de skills e agentes reutilizáveis para Claude Code. Os arquivos
 em `.claude/` são copiados para outros projetos — não são dependência deste
 repositório.
 
@@ -21,7 +21,7 @@ produzidos pelo primeiro.
 
 ---
 
-## Comandos
+## Slash commands
 
 ### `/architecture-generator "<ideia + restrições + funcionalidades>"`
 
@@ -40,6 +40,14 @@ backend · frontend · banco de dados · infraestrutura · auth · comunicação
 observabilidade · qualidade · segurança · dados sensíveis e LGPD.
 
 No final, resumo consolidado para aprovação, e só então grava o arquivo.
+
+Exemplos:
+
+```bash
+/architecture-generator "SaaS de agendamento para salões: multi-tenant, WhatsApp Business API, pagamentos Stripe, relatórios. Stack: Node + React. Deploy na AWS. Time: 3 devs, 4 meses."
+
+/architecture-generator "CLI para migração de dados Oracle → PostgreSQL: validação de schema, relatórios de discrepância, rollback. Stack: Python. Roda on-premise, sem cloud."
+```
 
 ### `/implementation-planner "<caminho-do-architecture-md> <numero-incremento>"`
 
@@ -89,7 +97,7 @@ Três categorias, com mecânicas distintas:
 │   └── <nome>/SKILL.md
 ├── agents/       subagentes com instruções próprias
 │   └── <nome>.md
-└── references/   guias e templates consultados por path
+└── references/   templates lidos por path
     └── <nome>.md
 ```
 
@@ -100,13 +108,13 @@ Três categorias, com mecânicas distintas:
 | `references/` | não é invocável; é lido por path via `Read` | corpo do arquivo |
 
 O layout `skills/<nome>/SKILL.md` é o suportado. Arquivo `.md` solto direto em
-`skills/` **não carrega** — o agente precisa do subdiretório com `SKILL.md`.
+`skills/` **não carrega** — a skill precisa do subdiretório com `SKILL.md`.
 
 ### Inventário
 
 | Slash command | Agente | Referência |
 |---------------|--------|------------|
-| `/architecture-generator` | — | `references/architecture-generator-guide.md` |
+| `/architecture-generator` | — | — |
 | `/implementation-planner` | `agents/implementation-planner.md` | `references/implementation-plan-templates.md` |
 | `/finance-app-implementation-planner` | `agents/finance-app-implementation-planner.md` | `references/finance-app-plan-templates.md` |
 
@@ -121,10 +129,10 @@ Copie os arquivos necessários, preservando a estrutura de diretórios:
 mkdir -p /outro-projeto/.claude/{skills,agents,references}
 cp -r .claude/skills/{architecture-generator,implementation-planner} /outro-projeto/.claude/skills/
 cp .claude/agents/implementation-planner.md /outro-projeto/.claude/agents/
-cp .claude/references/{architecture-generator-guide,implementation-plan-templates}.md /outro-projeto/.claude/references/
+cp .claude/references/implementation-plan-templates.md /outro-projeto/.claude/references/
 ```
 
-Cada workflow tem a skill e a referência; os planners têm também um agente.
+O `architecture-generator` é só a skill; cada planner tem skill, agente e templates.
 
 ---
 
