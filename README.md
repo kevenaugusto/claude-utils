@@ -46,6 +46,9 @@ No final, resumo consolidado para aprovação, e só então grava o arquivo.
 Lê um documento de arquitetura e gera os planos de implementação do incremento
 escolhido.
 
+Roda em um subagente isolado (`context: fork`), com as instruções de
+`agents/implementation-planner.md`.
+
 Funciona como função pura: **não faz perguntas**. Todas as decisões técnicas já
 foram tomadas no brainstorming. Se faltar informação para um plano correto,
 emite erro em vez de supor.
@@ -84,7 +87,7 @@ Três categorias, com mecânicas distintas:
 .claude/
 ├── skills/       slash commands invocáveis por você
 │   └── <nome>/SKILL.md
-├── agents/       subagentes chamáveis à parte
+├── agents/       subagentes com instruções próprias
 │   └── <nome>.md
 └── references/   guias e templates consultados por path
     └── <nome>.md
@@ -93,7 +96,7 @@ Três categorias, com mecânicas distintas:
 | Diretório | Como funciona | Como editar |
 |-----------|---------------|-------------|
 | `skills/` | vira `/nome-do-slug`. `disable-model-invocation: true` impede que o Claude invoque sozinho | frontmatter: `name`, `description`, `argument-hint`, `allowed-tools` |
-| `agents/` | subagente chamado explicitamente; as skills não o invocam | corpo do arquivo |
+| `agents/` | subagente. Só a skill `implementation-planner` o usa, via `context: fork`; o do finance-app é chamado à parte | corpo do arquivo |
 | `references/` | não é invocável; é lido por path via `Read` | corpo do arquivo |
 
 O layout `skills/<nome>/SKILL.md` é o suportado. Arquivo `.md` solto direto em
