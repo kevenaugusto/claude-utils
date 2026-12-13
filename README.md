@@ -26,9 +26,10 @@ produzidos pelo primeiro.
 ### `/architecture-generator "<ideia + restrições + funcionalidades>"`
 
 Conduz um brainstorming de **12 dimensões, uma por vez**, e gera um documento de
-arquitetura de ~700 linhas com 12 seções.
+arquitetura de ~700 linhas com 12 seções. Roda na conversa principal, sem delegar
+ao agente.
 
-Em cada dimensão o agente mostra 2–3 opções com prós/contras, dá uma
+Em cada dimensão o Claude mostra 2–3 opções com prós/contras, dá uma
 recomendação fundamentada, e devolve o controle: você responde `A`, `B`, `C`,
 `Outro` ou `TBD`. Após cada escolha ele checa conflitos conhecidos (serverless +
 banco embedded, local-only + cloud DB, offline-first + serverless, etc.) e aponta
@@ -83,16 +84,16 @@ Três categorias, com mecânicas distintas:
 .claude/
 ├── skills/       slash commands invocáveis por você
 │   └── <nome>/SKILL.md
-├── agents/       subagentes com a lógica de trabalho
+├── agents/       subagentes chamáveis à parte
 │   └── <nome>.md
-└── references/   documentos lidos por path pelos agentes
+└── references/   guias e templates consultados por path
     └── <nome>.md
 ```
 
 | Diretório | Como funciona | Como editar |
 |-----------|---------------|-------------|
 | `skills/` | vira `/nome-do-slug`. `disable-model-invocation: true` impede que o Claude invoque sozinho | frontmatter: `name`, `description`, `argument-hint`, `allowed-tools` |
-| `agents/` | invocado pela skill correspondente; contém o mecanismo | corpo do arquivo |
+| `agents/` | subagente chamado explicitamente; as skills não o invocam | corpo do arquivo |
 | `references/` | não é invocável; é lido por path via `Read` | corpo do arquivo |
 
 O layout `skills/<nome>/SKILL.md` é o suportado. Arquivo `.md` solto direto em
@@ -110,14 +111,17 @@ O layout `skills/<nome>/SKILL.md` é o suportado. Arquivo `.md` solto direto em
 
 ## Uso em outro projeto
 
-Copie os diretórios necessários:
+Copie os arquivos necessários, preservando a estrutura de diretórios:
 
 ```bash
 # só o fluxo de arquitetura + planos
-cp -r .claude/skills/architecture-generator .claude/agents/architecture-generator.md .claude/references/architecture-generator-guide.md /outro-projeto/.claude/
+mkdir -p /outro-projeto/.claude/{skills,agents,references}
+cp -r .claude/skills/{architecture-generator,implementation-planner} /outro-projeto/.claude/skills/
+cp .claude/agents/{architecture-generator,implementation-planner}.md /outro-projeto/.claude/agents/
+cp .claude/references/{architecture-generator-guide,implementation-plan-templates}.md /outro-projeto/.claude/references/
 ```
 
-Três arquivos por workflow. A skill, o agente e a referência que ele lê.
+Cada workflow tem três arquivos: a skill, o agente e a referência.
 
 ---
 
