@@ -13,9 +13,9 @@ Esta skill conduz um **brainstorming arquitetural estruturado e interativo** (um
 
 ## Como Funciona
 
-1. **Você invoca** com a descrição do projeto
-2. **O agente `architecture-generator`** é invocado via `agent()` tool
-3. **O agente conduz** o brainstorming interativo (12 dimensões, uma por vez)
+1. **Você invoca** `/architecture-generator` com a descrição do projeto
+2. **A skill é carregada na conversa principal** — o `SKILL.md` não delega a um subagente
+3. **O Claude conduz** o brainstorming interativo (12 dimensões, uma por vez)
 4. **Você decide** a cada dimensão (ou marca como TBD)
 5. **Ao final** → resumo consolidado → confirmação → geração do arquivo `.md`
 6. **Arquivo salvo** em `docs/architecture/<slug>-architecture.md`
@@ -62,52 +62,46 @@ Esta skill conduz um **brainstorming arquitetural estruturado e interativo** (um
 
 | Arquivo | Papel |
 |---|---|
-| `.claude/agents/architecture-generator.md` | **Agente especialista** — contém toda a lógica de brainstorming, templates, validações, geração do arquivo final |
-| `.claude/skills/architecture-generator/SKILL.md` | **Este workflow** — define o slash command e o template de output (12 seções) |
-| `.claude/references/architecture-generator-guide.md` | **Este arquivo** — guia de uso, exemplos, personalização e troubleshooting |
+| `.claude/skills/architecture-generator/SKILL.md` | **Skill** — define o slash command, o fluxo, as 12 dimensões, os princípios e o template de saída (12 seções) |
+| `.claude/agents/architecture-generator.md` | **Agente** — detalha a metodologia (formato de apresentação, conflitos conhecidos, estilo). A skill não o invoca nem manda lê-lo |
+| `.claude/references/architecture-generator-guide.md` | **Este arquivo** — guia de uso, exemplos, personalização e troubleshooting. A skill não manda lê-lo |
 
 ---
 
 ## Invocação Interna (como o skill executa)
 
-Quando você roda `/architecture-generator "..."`, o sistema executa equivalente a:
+Ao rodar `/architecture-generator "..."`, o conteúdo do `SKILL.md` entra como
+instrução na conversa principal, com o seu texto como argumento. O frontmatter não
+define `context: fork` nem `agent:`, e o corpo não pede a delegação.
 
-```python
-# Pseudo-código do que acontece internamente
-agent_result = await agent(
-    prompt=f'''
-    Input do usuário: "{user_input}"
-    
-    Conduza o brainstorming arquitetural completo seguindo TODAS as instruções
-    em .claude/agents/architecture-generator.md
-    
-    Inicie pela Dimensão 1 e interaja com o usuário dimensão a dimensão.
-    Ao final, gere o arquivo completo e salve em docs/architecture/.
-    ''',
-    agent_type="architecture-generator",  # usa o agente definido em .claude/agents/
-    schema=ARCHITECTURE_OUTPUT_SCHEMA  # opcional: para output estruturado
-)
-```
+- `allowed-tools` inclui `Task` e `Agent`: isso libera o uso das ferramentas, mas
+  não obriga a chamada ao agente.
+- `disable-model-invocation: true`: só você dispara a skill.
+- O agente `architecture-generator` existe à parte e pode ser chamado
+  explicitamente. Ele cita a skill e este guia como instruções a seguir.
 
 ---
 
 ## Requisitos do Projeto
 
-- Diretório `.claude/agents/` deve existir (já existe neste projeto)
-- Diretório `docs/architecture/` será criado automaticamente se não existir
-- O agente usa `Write` tool para salvar o arquivo final
+- `.claude/skills/architecture-generator/SKILL.md` presente no projeto alvo
+- Diretório `docs/architecture/` será criado se não existir
+- A ferramenta `Write` (ou `Bash`) grava o arquivo final
 
 ---
 
 ## Personalização
 
-Para adaptar o estilo do output, edite `.claude/agents/architecture-generator.md`:
-- Seção **Output Final** → estrutura do markdown gerado
-- Seção **Estilo de Comunicação** → tom de voz
-- Seção **Habilidades Técnicas** → profundidade esperada
-- Tabela de **Conflitos Conhecidos** → adicione regras do seu contexto
+O que vale para o `/architecture-generator` é o que está em
+`.claude/skills/architecture-generator/SKILL.md`:
 
-O template das 12 seções de output vive em `.claude/skills/architecture-generator/SKILL.md`, na seção **Output Final**.
+- Seção **Output Final** → estrutura do markdown gerado
+- Seção **12 Dimensões** → perguntas do brainstorming
+- Seção **Princípios do Brainstorming** → conduta durante a sessão
+
+Já a tabela de **conflitos conhecidos**, o formato de apresentação das opções e o
+**estilo de comunicação** estão em `.claude/agents/architecture-generator.md`. Eles
+só se aplicam quando o agente é chamado ou o arquivo é lido.
 
 ---
 
@@ -160,8 +154,8 @@ Se algum item não se aplica ao projeto, remover a seção em vez de deixar vazi
 
 | Problema | Solução |
 |----------|---------|
-| Agente não encontrado | Verifique se `.claude/agents/architecture-generator.md` existe |
+| Slash command não aparece | Verifique se `.claude/skills/architecture-generator/SKILL.md` existe |
 | Arquivo não salvo | Verifique permissão de escrita em `docs/architecture/` |
 | Sessão muito longa | Use "TBD" para decisões menores; resolva no final |
-| Conflito não detectado | Adicione na tabela de conflitos conhecidos do agente |
-| Output incompleto | Verifique se agente completou todas as 12 dimensões antes de gerar |
+| Conflito não detectado | Adicione a regra no `SKILL.md`; a tabela do agente não é carregada pela skill |
+| Output incompleto | Verifique se as 12 dimensões foram concluídas antes de gerar |
