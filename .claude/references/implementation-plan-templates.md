@@ -117,6 +117,15 @@ Liste apenas os arquivos gerados:
 
 ---
 
+### 7. Observações
+
+> Não constam na arquitetura. São pontos de atenção do planejamento, para você
+> avaliar; não fazem parte do escopo.
+
+- <risco ou cuidado identificado, ou "nenhuma">
+
+---
+
 ## B — `incremento-N-backend.md`
 
 > Parte do plano do Incremento N. Visão geral em `incremento-N-visao-geral.md`.

@@ -44,7 +44,11 @@ também localizadas pelo nome, nunca pelo número.
 
 Uma seção cujo corpo é `Não se aplica: <motivo>` existe, mas não tem conteúdo.
 
-**Nunca invente.** Tudo que vai para o plano vem do documento.
+**Nunca invente.** Tudo que vai para o plano vem do documento. A única exceção são as
+**Observações**: riscos ou cuidados de implementação que você identificar e que não
+constam na arquitetura. Elas ficam somente na seção "Observações" da visão geral,
+nunca criam escopo, passo, critério de aceite, componente ou decisão, e não se
+misturam ao conteúdo dos demais planos.
 
 ## Cruzamento do Escopo
 
@@ -143,6 +147,7 @@ Antes de salvar, verifique:
 - [ ] Todo path citado existe na árvore da Estrutura do Projeto
 - [ ] Nomes de entidades, componentes e paths idênticos ao documento
 - [ ] Arquivos omitidos correspondem a subseções sem conteúdo
+- [ ] Conteúdo que não vem do documento está somente em "Observações"
 - [ ] **Nenhuma referência a projeto, framework ou stack não declarada no documento**
 
 O último item é regra absoluta. Se durante a redação você se pegar usando um

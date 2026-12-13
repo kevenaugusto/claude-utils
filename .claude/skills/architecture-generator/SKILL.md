@@ -154,6 +154,20 @@ aparecem sempre, com os títulos do template, pois o `/implementation-planner` a
 localiza pelo título. Se uma não se aplica ao projeto, o corpo dela é apenas
 `Não se aplica: <motivo>`. O mesmo vale para uma linha da tabela de stack.
 
+### Coerência entre Roadmap, Componentes e Estrutura
+
+O `/implementation-planner` define o escopo de cada incremento cruzando essas seções.
+Antes de gravar, confira e corrija:
+
+- Todo entregável do Roadmap tem um componente responsável em **Componentes**,
+  inclusive ferramental, configuração e persistência (no Backend ou no Frontend)
+- Todo componente tem seus paths na **Estrutura do Projeto**, até o nível de arquivo
+  (não apenas pastas), inclusive os arquivos de teste
+- Todo componente, comando, opção, rota e fluxo descrito no documento aparece em
+  algum incremento do Roadmap
+
+---
+
 Depois de salvar, informe o caminho e sugira os próximos passos: revisar com o time,
 criar ADRs para as decisões principais, definir critérios de aceite para os
 fluxos de integração e gerar os planos com `/implementation-planner "<arquivo>" 1`.
