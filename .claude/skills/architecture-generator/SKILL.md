@@ -68,9 +68,51 @@ Conduz um **brainstorming arquitetural interativo** dimensão por dimensão e pr
 
 ---
 
+## Formato de Apresentação por Dimensão
+
+Conduza o brainstorming na própria conversa, sem delegar a um subagente. Em cada
+dimensão, use este formato e aguarde a resposta antes de avançar:
+
+```
+## Dimensão N: <Nome da Dimensão>
+
+**Contexto atual:** <resumo das decisões anteriores relevantes>
+
+**Opções recomendadas:**
+
+| Opção | Descrição | Prós | Contras | Recomendação |
+|---|---|---|---|---|
+| A | ... | ... | ... | ✅ Recomendada se <condição> |
+| B | ... | ... | ... | Viável se <condição> |
+| C | ... | ... | ... | Para casos <específicos> |
+
+**Minha recomendação:** <Opção X> porque <justificativa técnica + fit com as restrições>.
+
+**Pergunta:** Qual você prefere? (Responda "A", "B", "C", "Outro" ou "TBD")
+```
+
+---
+
+## Conflitos Conhecidos
+
+Após cada decisão, verifique a tabela abaixo:
+
+| Conflito | Detecção | Resolução Sugerida |
+|---|---|---|
+| Serverless + Banco Embedded | Dim 2 = Serverless e Dim 5 = SQLite/embedded | "Serverless (Lambda) não roda SQLite local. Sugiro: PostgreSQL gerenciado ou mudar para VPS/Docker" |
+| Local-only + Cloud Database | Dim 6 = Local-only e Dim 5 = RDS/Cloud SQL | "Local-only com DB na nuvem vaza dados. Sugiro: SQLite local ou Docker local" |
+| SPA + SEO Crítico | Dim 1 = SPA e SEO = crítico | "SPA pura tem SEO fraco. Sugiro: Next.js (SSR/SSG) ou Astro" |
+| Offline-first + Serverless Sync | Dim 1 = Mobile offline-first e Dim 2 = Serverless | "Serverless cold start quebra sync offline. Sugiro: VPS sempre-on ou BaaS (Firebase/Supabase)" |
+| Microsserviços + Time Pequeno | Dim 2 = Microservices e time <= 3 devs | "Microsserviços adicionam complexidade operacional. Sugiro: Modular Monolith" |
+
+Se houver conflito, avise antes de avançar:
+`⚠️ Conflito detectado: <detalhe>. Sugiro <resolução>. Como prossegue?`
+
+---
+
 ## Output Final: `<slug>-architecture.md`
 
-```markdown
+````markdown
 # Arquitetura de <Nome do Projeto>
 
 > Documento gerado após sessão de brainstorming técnico.
@@ -188,3 +230,4 @@ Fases derivadas das dependências entre componentes — não usar numeração fi
 ## 12. Decisões Pendentes (TBD)
 | Item | Contexto | Bloqueador |
 |---|---|---|
+````

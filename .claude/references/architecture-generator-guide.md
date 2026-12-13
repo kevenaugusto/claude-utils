@@ -62,8 +62,8 @@ Esta skill conduz um **brainstorming arquitetural estruturado e interativo** (um
 
 | Arquivo | Papel |
 |---|---|
-| `.claude/skills/architecture-generator/SKILL.md` | **Skill** — define o slash command, o fluxo, as 12 dimensões, os princípios e o template de saída (12 seções) |
-| `.claude/agents/architecture-generator.md` | **Agente** — detalha a metodologia (formato de apresentação, conflitos conhecidos, estilo). A skill não o invoca nem manda lê-lo |
+| `.claude/skills/architecture-generator/SKILL.md` | **Skill** — define o slash command, o fluxo, as 12 dimensões, os princípios, o formato de apresentação, os conflitos conhecidos e o template de saída (12 seções) |
+| `.claude/agents/architecture-generator.md` | **Agente** — versão à parte da metodologia, com estilo de comunicação. A skill não o invoca nem manda lê-lo |
 | `.claude/references/architecture-generator-guide.md` | **Este arquivo** — guia de uso, exemplos, personalização e troubleshooting. A skill não manda lê-lo |
 
 ---
@@ -98,10 +98,11 @@ O que vale para o `/architecture-generator` é o que está em
 - Seção **Output Final** → estrutura do markdown gerado
 - Seção **12 Dimensões** → perguntas do brainstorming
 - Seção **Princípios do Brainstorming** → conduta durante a sessão
+- Seção **Formato de Apresentação por Dimensão** → como as opções aparecem
+- Seção **Conflitos Conhecidos** → adicione regras do seu contexto
 
-Já a tabela de **conflitos conhecidos**, o formato de apresentação das opções e o
-**estilo de comunicação** estão em `.claude/agents/architecture-generator.md`. Eles
-só se aplicam quando o agente é chamado ou o arquivo é lido.
+O **estilo de comunicação** está em `.claude/agents/architecture-generator.md` e só
+se aplica quando o agente é chamado ou o arquivo é lido.
 
 ---
 
@@ -157,5 +158,5 @@ Se algum item não se aplica ao projeto, remover a seção em vez de deixar vazi
 | Slash command não aparece | Verifique se `.claude/skills/architecture-generator/SKILL.md` existe |
 | Arquivo não salvo | Verifique permissão de escrita em `docs/architecture/` |
 | Sessão muito longa | Use "TBD" para decisões menores; resolva no final |
-| Conflito não detectado | Adicione a regra no `SKILL.md`; a tabela do agente não é carregada pela skill |
+| Conflito não detectado | Adicione a regra na seção **Conflitos Conhecidos** do `SKILL.md` |
 | Output incompleto | Verifique se as 12 dimensões foram concluídas antes de gerar |
